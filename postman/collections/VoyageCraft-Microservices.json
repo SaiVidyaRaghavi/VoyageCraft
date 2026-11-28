@@ -1,0 +1,276 @@
+{
+  "info": {
+    "name": "VoyageCraft Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "packageId",
+      "value": "1"
+    },
+    {
+      "key": "bookingId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200 || pm.response.code === 201) {",
+              "    var data = pm.response.json();",
+              "    if (data.token) {",
+              "        pm.collectionVariables.set('token', data.token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Vidya\",\n  \"lastName\": \"Raghavi\",\n  \"email\": \"vidya@gmail.com\",\n  \"password\": \"vidya2006\",\n  \"phone\": \"9876543210\"\n}"
+        },
+        "url": {
+          "raw": "{{base}}/api/auth/register"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    var data = pm.response.json();",
+              "    if (data.token) {",
+              "        pm.collectionVariables.set('token', data.token);",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"vidya@gmail.com\",\n  \"password\": \"vidya2006\"\n}"
+        },
+        "url": {
+          "raw": "{{base}}/api/auth/login"
+        }
+      }
+    },
+    {
+      "name": "My Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/auth/me"
+        }
+      }
+    },
+    {
+      "name": "Create Package",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200 || pm.response.code === 201) {",
+              "    var data = pm.response.json();",
+              "    if (data.id) {",
+              "        pm.collectionVariables.set('packageId', String(data.id));",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Goa Beach Escape\",\n  \"destination\": \"Goa\",\n  \"price\": 15000,\n  \"availableSlots\": 20\n}"
+        },
+        "url": {
+          "raw": "{{base}}/api/packages"
+        }
+      }
+    },
+    {
+      "name": "List Packages",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/packages"
+        }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200 || pm.response.code === 201) {",
+              "    var data = pm.response.json();",
+              "    if (data.id) {",
+              "        pm.collectionVariables.set('bookingId', String(data.id));",
+              "    }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"packageId\": {{packageId}},\n  \"numberOfPeople\": 2\n}"
+        },
+        "url": {
+          "raw": "{{base}}/api/bookings"
+        }
+      }
+    },
+    {
+      "name": "Pay for Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": {{bookingId}},\n  \"userId\": 3,\n  \"amount\": 30000,\n  \"method\": \"UPI\"\n}"
+        },
+        "url": {
+          "raw": "{{base}}/api/payments"
+        }
+      }
+    },
+    {
+      "name": "My Bookings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/bookings"
+        }
+      }
+    },
+    {
+      "name": "Get Booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/bookings/{{bookingId}}"
+        }
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/bookings/{{bookingId}}"
+        }
+      }
+    },
+    {
+      "name": "Payment by Booking",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/payments/booking/{{bookingId}}"
+        }
+      }
+    },
+    {
+      "name": "Payment by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/payments/1"
+        }
+      }
+    }
+  ]
+}

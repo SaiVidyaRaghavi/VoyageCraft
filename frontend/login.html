@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Register — VoyageCraft Luxury Travel Platform</title>
+  <meta name="description" content="Access your VoyageCraft account. Sign in to manage your luxury travel packages, view boarding passes, and explore curated world expeditions.">
+  <meta name="theme-color" content="#080c15">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2306b6d4'><path d='M3.4 22h17.2c.5 0 .8-.5.6-.9L18 15l-6-13-6 13-3.2 6.1c-.2.4.1.9.6.9z'/></svg>">
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* Dedicated Auth Page Styles */
+    body.auth-page {
+      display: flex;
+      min-height: 100vh;
+      background: #060911;
+      overflow-x: hidden;
+    }
+
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Left Side: Cinematic Showcase */
+    .auth-showcase {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.5rem 4rem;
+    }
+
+    .auth-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.03);
+      filter: brightness(0.85);
+      transition: transform 8s ease-out;
+    }
+
+    .auth-showcase:hover .auth-bg-img {
+      transform: scale(1.08);
+    }
+
+    .auth-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(6, 9, 17, 0.75) 0%,
+        rgba(6, 9, 17, 0.88) 50%,
+        rgba(6, 9, 17, 0.98) 100%
+      );
+    }
+
+    .auth-showcase-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .auth-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      transition: all var(--transition-fast);
+    }
+
+    .back-home-link:hover {
+      color: #fff;
+      background: rgba(30, 41, 59, 0.8);
+      border-color: var(--border-light);
+      transform: translateX(-3px);
+    }
+
+    .showcase-middle {
+      max-width: 540px;
+      margin: 3rem 0;
+    }
+
+    .showcase-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: var(--primary-light);
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .showcase-title {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 1.2rem;
+    }
+
+    .showcase-desc {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    /* Testimonial Quote Card */
+    .testimonial-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .author-info span {
+      font-size: 0.75rem;
+      color: var(--primary-light);
+    }
+
+    /* Bottom Trust Badges */
+    .showcase-footer {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Right Side: Form Panel */
+    .auth-form-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 4rem;
+      background: #080c16;
+      position: relative;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 35px rgba(6, 182, 212, 0.12);
+    }
+
+    .auth-card-header {
+      margin-bottom: 1.8rem;
+    }
+
+    .auth-card-title {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tabs Pill */
+    .auth-mode-switch {
+      display: flex;
+      background: rgba(10, 15, 30, 0.8);
+      padding: 0.35rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.6rem;
+    }
+
+    .mode-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.6rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+
+    .mode-tab.active {
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(6, 182, 212, 0.4);
+    }
+
+    /* Password Input Wrapper with Eye */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .toggle-password-btn {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition-fast);
+    }
+
+    .toggle-password-btn:hover {
+      color: #fff;
+    }
+
+    /* Password Strength Indicator */
+    .strength-meter {
+      height: 4px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: all 300ms ease;
+    }
+
+    .strength-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    /* Remember & Forgot Row */
+    .remember-forgot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.82rem;
+    }
+
+    .forgot-link {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color var(--transition-fast);
+    }
+
+    .forgot-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Already Logged In Card */
+    .already-logged-in-box {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .user-big-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+    }
+
+    @media (max-width: 980px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+      }
+      .auth-showcase {
+        display: none;
+      }
+      .auth-form-panel {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="auth-page">
+  <!-- Ambient Glow -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="auth-container">
+    
+    <!-- LEFT SIDE: Cinematic Showcase -->
+    <div class="auth-showcase">
+      <img src="images/santorini.jpg" alt="VoyageCraft Destinations" class="auth-bg-img" id="showcase-bg-img">
+      <div class="auth-overlay"></div>
+
+      <div class="auth-showcase-content">
+        <!-- Top Nav / Back -->
+        <div class="auth-brand-row">
+          <div class="brand-wrapper" onclick="window.location.href='index.html'">
+            <div class="brand-logo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 19h19a1 1 0 0 0 .9-1.45L12.9 2.5a1 1 0 0 0-1.8 0L1.6 17.55A1 1 0 0 0 2.5 19z"/>
+                <path d="M12 2.5v16.5"/>
+                <path d="m7 14 5-3 5 3"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name">Voyage<span>Craft</span></span>
+              <span class="brand-subtitle">SOA Travel Suite</span>
+            </div>
+          </div>
+
+          <a href="index.html" class="back-home-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Explore Catalog
+          </a>
+        </div>
+
+        <!-- Middle Showcase Text -->
+        <div class="showcase-middle">
+          <div class="showcase-tag">✦ VoyageCraft Membership</div>
+          <h1 class="showcase-title">
+            Unlock the World's Most <span class="gradient-text">Rare Journeys</span>
+          </h1>
+          <p class="showcase-desc">
+            Seamlessly reserve private villas, curated glacier climbs, and coastal escapes powered by synchronized Java 25 microservices.
+          </p>
+
+          <!-- Traveler Quote -->
+          <div class="testimonial-card">
+            <p class="quote-text">
+              "Reserving our Swiss Alps and Santorini expeditions through VoyageCraft was completely frictionless. The digital boarding pass, instant slot allocation, and immediate transaction ledger worked flawlessly."
+            </p>
+            <div class="quote-author">
+              <div class="author-avatar">EM</div>
+              <div class="author-info">
+                <strong>Evelyn Montgomery</strong>
+                <span>Verified VoyageCraft Explorer · Interlaken & Santorini</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Trust Indicators -->
+        <div class="showcase-footer">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            256-Bit Cryptographic JWT Sessions
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#38bdf8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Direct Spring Cloud Gateway (8080)
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Live MySQL Persistence
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Auth Card -->
+    <div class="auth-form-panel">
+      <div class="auth-card">
+        
+        <!-- Already Logged In View -->
+        <div id="already-logged-in-container" style="display:none;" class="already-logged-in-box">
+          <div class="user-big-avatar" id="active-user-avatar">VR</div>
+          <h2 class="auth-card-title">You're Signed In</h2>
+          <p class="auth-card-subtitle" id="active-user-status-text">
+            Logged in as <strong>Vidya Raghavi</strong> (<span id="active-user-email">vidya@gmail.com</span>)
+          </p>
+          <div class="mt-4" style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1.5rem;">
+            <button class="btn btn-primary w-100" id="continue-dashboard-btn" onclick="window.location.href='index.html'">
+              Continue to VoyageCraft Dashboard
+            </button>
+            <button class="btn btn-secondary w-100" id="auth-page-new-account-btn">
+              Create a New Account
+            </button>
+            <button class="btn btn-ghost w-100" id="auth-page-logout-btn">
+              Sign Out from This Session
+            </button>
+          </div>
+        </div>
+
+        <!-- Auth Form Wrapper -->
+        <div id="auth-forms-container">
+          <!-- Card Header -->
+          <div class="auth-card-header">
+            <h2 class="auth-card-title" id="auth-main-title">Welcome Back</h2>
+            <p class="auth-card-subtitle" id="auth-main-subtitle">
+              Sign in to manage your bookings, vouchers, and itinerary
+            </p>
+          </div>
+
+          <!-- Mode Switch Tabs -->
+          <div class="auth-mode-switch">
+            <button type="button" class="mode-tab active" id="tab-btn-login">Sign In</button>
+            <button type="button" class="mode-tab" id="tab-btn-register">Create Account</button>
+          </div>
+
+          <!-- Alert Container for Real Server Errors -->
+          <div id="auth-error-banner" style="display:none; margin-bottom:1.25rem; padding:0.8rem 1rem; border-radius:var(--radius-md); background:rgba(239, 68, 68, 0.12); border:1px solid rgba(239, 68, 68, 0.35); color:#fca5a5; font-size:0.875rem; line-height:1.4;"></div>
+
+          <!-- ================= LOGIN FORM ================= -->
+          <form id="page-login-form">
+            <div class="form-group">
+              <label for="page-login-email">Email Address</label>
+              <input type="email" id="page-login-email" class="form-control" placeholder="name@voyagecraft.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="page-login-password">Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="page-login-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                <button type="button" class="toggle-password-btn" data-target="page-login-password" aria-label="Toggle password view">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="remember-forgot-row">
+              <label class="checkbox-container">
+                <input type="checkbox" id="remember-me" checked>
+                <span class="checkmark"></span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-link" id="forgot-password-trigger">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" id="page-login-submit">
+              Sign In to Your Journey
+            </button>
+          </form>
+
+          <!-- ================= REGISTER FORM ================= -->
+          <form id="page-register-form" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="page-reg-fname">First Name</label>
+                <input type="text" id="page-reg-fname" class="form-control" placeholder="First name" required autocomplete="given-name">
+              </div>
+              <div class="form-group">
+                <label for="page-reg-lname">Last Name</label>
+                <input type="text" id="page-reg-lname" class="form-control" placeholder="Last name" required autocomplete="family-name">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="page-reg-email">Email Address</label>
+              <input type="email" id="page-reg-email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="page-reg-phone">Phone / Mobile Number</label>
+              <input type="tel" id="page-reg-phone" class="form-control" placeholder="e.g. 9876543210 or +1 (555) 019-2834" required autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label for="page-reg-password">Create Password</label>
+              <div class="password-wrapper">
+                <input type="password" id="page-reg-password" class="form-control" placeholder="Min. 6 characters" minlength="6" required autocomplete="new-password">
+                <button type="button" class="toggle-password-btn" data-target="page-reg-password" aria-label="Toggle password view">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="strength-meter" id="strength-meter">
+                <div class="strength-bar" id="strength-bar"></div>
+              </div>
+              <span class="strength-text" id="strength-text">Password strength: Weak</span>
+            </div>
+
+            <div class="form-group">
+              <label for="page-reg-role">Account Purpose</label>
+              <select id="page-reg-role" class="form-control">
+                <option value="CUSTOMER">Customer / Individual Traveler</option>
+                <option value="AGENT">Luxury Travel Curator / Partner</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin: 1rem 0;">
+              <label class="checkbox-container" style="font-size:0.82rem;">
+                <input type="checkbox" id="reg-terms-check" checked required>
+                <span>I agree to VoyageCraft's Booking Terms and Privacy Policy</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" id="page-register-submit">
+              Create VoyageCraft Account
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Dedicated Auth Script -->
+  <script>
+    (function() {
+      'use strict';
+
+      let rawGw = localStorage.getItem('voyagecraft_gateway_url') || 'http://localhost:8080';
+      if (!rawGw.startsWith('http')) rawGw = 'http://localhost:8080';
+      const GATEWAY_URL = rawGw.trim().replace(/\/+$/, '');
+      const toastContainer = document.getElementById('toast-container');
+      const errorBanner = document.getElementById('auth-error-banner');
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTarget = urlParams.get('redirect') || 'index.html';
+      const requestedMode = urlParams.get('mode');
+
+      if (window.location.protocol === 'file:') {
+        showError('You opened this page from the file system. Please visit http://localhost:3000/login.html in your browser so the API Gateway can connect without browser CORS blocking!');
+      }
+
+      function showError(msg) {
+        if (errorBanner) {
+          errorBanner.innerHTML = `<strong>Authentication Error:</strong> ${escapeHtml(msg)}`;
+          errorBanner.style.display = 'block';
+          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        showToast(msg, 'error', 4500);
+      }
+
+      function clearError() {
+        if (errorBanner) {
+          errorBanner.style.display = 'none';
+          errorBanner.textContent = '';
+        }
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function showToast(message, type = 'info', duration = 3500) {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        let icon = type === 'success' ? '✓' : (type === 'error' ? '✕' : 'ℹ️');
+        toast.innerHTML = `
+          <span class="toast-icon">${icon}</span>
+          <div class="toast-message">${escapeHtml(message)}</div>
+          <button class="toast-close">&times;</button>
+        `;
+        toast.querySelector('.toast-close').onclick = () => toast.remove();
+        toastContainer.appendChild(toast);
+        setTimeout(() => toast.remove(), duration);
+      }
+
+      // Check current login state
+      const savedUserStr = localStorage.getItem('voyagecraft_user');
+      const savedToken = localStorage.getItem('voyagecraft_token');
+      const alreadyLoggedInBox = document.getElementById('already-logged-in-container');
+      const authFormsContainer = document.getElementById('auth-forms-container');
+
+      if (savedUserStr && savedToken && !savedToken.startsWith('demo-') && savedToken !== 'null') {
+        try {
+          const user = JSON.parse(savedUserStr);
+          const initials = (user.firstName ? user.firstName[0] : 'V') + (user.lastName ? user.lastName[0] : 'R');
+          document.getElementById('active-user-avatar').textContent = initials.toUpperCase();
+          document.getElementById('active-user-email').textContent = user.email || '';
+          document.getElementById('active-user-status-text').innerHTML = 
+            `Logged in as <strong>${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}</strong> (${escapeHtml(user.email)})`;
+
+          if (requestedMode === 'register' || requestedMode === 'login') {
+            alreadyLoggedInBox.style.display = 'none';
+            authFormsContainer.style.display = 'block';
+          } else {
+            alreadyLoggedInBox.style.display = 'block';
+            authFormsContainer.style.display = 'none';
+          }
+        } catch(e) {}
+      }
+
+      document.getElementById('auth-page-new-account-btn')?.addEventListener('click', () => {
+        alreadyLoggedInBox.style.display = 'none';
+        authFormsContainer.style.display = 'block';
+        activateRegisterTab();
+      });
+
+      document.getElementById('auth-page-logout-btn')?.addEventListener('click', () => {
+        localStorage.removeItem('voyagecraft_user');
+        localStorage.removeItem('voyagecraft_token');
+        alreadyLoggedInBox.style.display = 'none';
+        authFormsContainer.style.display = 'block';
+        clearError();
+        showToast('Signed out successfully.', 'info');
+      });
+
+      // Tab Switching
+      const tabLogin = document.getElementById('tab-btn-login');
+      const tabRegister = document.getElementById('tab-btn-register');
+      const loginForm = document.getElementById('page-login-form');
+      const registerForm = document.getElementById('page-register-form');
+      const title = document.getElementById('auth-main-title');
+      const subtitle = document.getElementById('auth-main-subtitle');
+
+      function activateLoginTab() {
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        title.textContent = 'Welcome Back';
+        subtitle.textContent = 'Sign in to manage your bookings, vouchers, and itinerary';
+        clearError();
+      }
+
+      function activateRegisterTab() {
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        registerForm.style.display = 'block';
+        loginForm.style.display = 'none';
+        title.textContent = 'Create Account';
+        subtitle.textContent = 'Join VoyageCraft to discover bespoke global vacations';
+        clearError();
+      }
+
+      tabLogin.addEventListener('click', activateLoginTab);
+      tabRegister.addEventListener('click', activateRegisterTab);
+
+      if (requestedMode === 'register') {
+        activateRegisterTab();
+      }
+
+      // Password Toggle
+      document.querySelectorAll('.toggle-password-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          const input = document.getElementById(targetId);
+          if (input.type === 'password') {
+            input.type = 'text';
+            btn.style.color = '#38bdf8';
+          } else {
+            input.type = 'password';
+            btn.style.color = '';
+          }
+        });
+      });
+
+      // Password Strength
+      const regPwd = document.getElementById('page-reg-password');
+      const strengthMeter = document.getElementById('strength-meter');
+      const strengthBar = document.getElementById('strength-bar');
+      const strengthText = document.getElementById('strength-text');
+
+      regPwd?.addEventListener('input', () => {
+        const val = regPwd.value;
+        if (!val) {
+          strengthMeter.style.display = 'none';
+          strengthText.style.display = 'none';
+          return;
+        }
+        strengthMeter.style.display = 'block';
+        strengthText.style.display = 'block';
+
+        let score = 0;
+        if (val.length >= 6) score += 25;
+        if (val.length >= 10) score += 25;
+        if (/[A-Z]/.test(val)) score += 25;
+        if (/[0-9!@#$%^&*]/.test(val)) score += 25;
+
+        strengthBar.style.width = score + '%';
+        if (score < 50) {
+          strengthBar.style.background = '#ef4444';
+          strengthText.textContent = 'Password strength: Weak (min 6 characters required)';
+          strengthText.style.color = '#f87171';
+        } else if (score < 75) {
+          strengthBar.style.background = '#f59e0b';
+          strengthText.textContent = 'Password strength: Good';
+          strengthText.style.color = '#fbbf24';
+        } else {
+          strengthBar.style.background = '#10b981';
+          strengthText.textContent = 'Password strength: Strong & Secure';
+          strengthText.style.color = '#34d399';
+        }
+      });
+
+      // Forgot Password helper
+      document.getElementById('forgot-password-trigger')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('page-login-email').value.trim() || 'your email';
+        showToast(`Password recovery link initiated for ${email}. Check your registered email.`, 'info', 4500);
+      });
+
+      // Real Login Handler
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const email = document.getElementById('page-login-email').value.trim();
+        const password = document.getElementById('page-login-password').value;
+        const submitBtn = document.getElementById('page-login-submit');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Authenticating...';
+
+        try {
+          const res = await fetch(`${GATEWAY_URL}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            const msg = errData.message || (res.status === 401 ? 'Invalid email or password' : 'Authentication failed');
+            throw new Error(msg);
+          }
+
+          const authData = await res.json();
+          const token = authData.token;
+
+          if (!token) {
+            throw new Error('Authentication token was not returned by server.');
+          }
+
+          // Fetch full user record from MySQL
+          let user = null;
+          try {
+            const meRes = await fetch(`${GATEWAY_URL}/api/auth/me`, {
+              headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (meRes.ok) {
+              user = await meRes.json();
+            }
+          } catch(meErr) {
+            console.warn('Could not fetch /me, using auth response info', meErr);
+          }
+
+          if (!user) {
+            user = {
+              id: authData.userId,
+              email: authData.email,
+              role: authData.role || 'CUSTOMER',
+              firstName: authData.email.split('@')[0],
+              lastName: ''
+            };
+          }
+
+          // Persist real JWT session
+          localStorage.setItem('voyagecraft_token', token);
+          localStorage.setItem('voyagecraft_user', JSON.stringify(user));
+
+          showToast(`Welcome back, ${user.firstName}! Redirecting...`, 'success', 2000);
+          setTimeout(() => {
+            window.location.href = redirectTarget;
+          }, 600);
+
+        } catch(err) {
+          showError(err.message || 'Login failed. Please verify your credentials.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In to Your Journey';
+        }
+      });
+
+      // Real Register Handler
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const firstName = document.getElementById('page-reg-fname').value.trim();
+        const lastName = document.getElementById('page-reg-lname').value.trim();
+        const email = document.getElementById('page-reg-email').value.trim().toLowerCase();
+        const rawPhone = document.getElementById('page-reg-phone').value.trim();
+        const password = document.getElementById('page-reg-password').value;
+        const role = document.getElementById('page-reg-role')?.value || 'CUSTOMER';
+        const submitBtn = document.getElementById('page-register-submit');
+
+        if (!firstName || !lastName) {
+          showError('Please enter both your first and last name.');
+          return;
+        }
+
+        if (!email || !email.includes('@')) {
+          showError('Please enter a valid email address.');
+          return;
+        }
+
+        // Clean phone: remove spaces/dashes for consistency, but keep digits
+        const phone = rawPhone.replace(/[^\d+]/g, '');
+        if (phone.replace(/[^\d]/g, '').length < 7) {
+          showError('Please enter a valid mobile number with at least 7 digits (e.g. 9876543210).');
+          return;
+        }
+
+        if (password.length < 6) {
+          showError('Password must be at least 6 characters long.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating Account in Database...';
+
+        try {
+          const res = await fetch(`${GATEWAY_URL}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ firstName, lastName, email, phone, password, role })
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            let msg = errData.message;
+            if (!msg) {
+              msg = res.status === 400 ? 'Registration failed. Please check your details.' : 'Account creation could not be completed on server.';
+            }
+            throw new Error(msg);
+          }
+
+          // Registration successful! Now automatically log the user in to get their JWT token
+          submitBtn.textContent = 'Logging you in...';
+          const loginRes = await fetch(`${GATEWAY_URL}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+
+          if (loginRes.ok) {
+            const authData = await loginRes.json();
+            const token = authData.token;
+
+            const meRes = await fetch(`${GATEWAY_URL}/api/auth/me`, {
+              headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const user = meRes.ok ? await meRes.json() : {
+              id: authData.userId,
+              firstName,
+              lastName,
+              email,
+              phone,
+              role
+            };
+
+            localStorage.setItem('voyagecraft_token', token);
+            localStorage.setItem('voyagecraft_user', JSON.stringify(user));
+
+            showToast(`Account successfully created! Welcome to VoyageCraft, ${firstName}.`, 'success', 2500);
+            setTimeout(() => {
+              window.location.href = redirectTarget;
+            }, 600);
+          } else {
+            showToast('Account created! Please sign in with your password.', 'success', 3000);
+            activateLoginTab();
+            document.getElementById('page-login-email').value = email;
+            document.getElementById('page-login-password').value = password;
+          }
+
+        } catch(err) {
+          showError(err.message || 'Registration failed. Please check your details.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create VoyageCraft Account';
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

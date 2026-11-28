@@ -1,0 +1,19 @@
+{
+  "name": "voyagecraft-frontend",
+  "version": "1.0.0",
+  "description": "Luxury Frontend Suite for VoyageCraft SOA Travel Platform",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve . -l 3000",
+    "start": "npx -y serve . -l 3000"
+  },
+  "keywords": [
+    "travel",
+    "luxury",
+    "microservices",
+    "soa",
+    "voyagecraft"
+  ],
+  "author": "VoyageCraft Team",
+  "license": "MIT"
+}
