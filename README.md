@@ -12,7 +12,7 @@ Services:
 - Java 25
 - Maven 3.9+ (or use the Maven wrapper if added)
 - MySQL 8.x running on port 3306
-- MySQL user `root` with password `vidya2006`
+- MySQL user `root`
 
 Each JPA service uses `spring.jpa.hibernate.ddl-auto=update` and `createDatabaseIfNotExist=true`, so these databases are created automatically: `voyagecraft_auth`, `voyagecraft_package`, `voyagecraft_booking`, `voyagecraft_payment`.
 
